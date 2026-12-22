@@ -97,12 +97,18 @@ Antes de levantar el contenedor de la aplicación con Docker, debes contar con u
 
 ### Opción B: Crear la base de datos manualmente en la consola de AWS
 
-1. Ingresa a **AWS Console → RDS → Create database**.
-2. Selecciona **Standard create**, motor **MySQL** (versión **8.0**) y plantilla **Free tier** (`db.t4g.micro` / `db.t3.micro`).
-3. Configura el identificador de la instancia, el usuario maestro y su contraseña.
-4. En **Connectivity**, habilita **Public access: Yes** y asegúrate de que el **Security Group** tenga una regla de entrada (`Inbound rule`) para **MySQL/Aurora (puerto 3306)** desde tu dirección IP.
-5. En **Additional configuration**, indica el nombre inicial de la base de datos (por ejemplo, `franquicias_db`) y pulsa **Create database**.
-6. Una vez el estado sea **Available**, copia el **Endpoint** generado en la pestaña *Connectivity & security*.
+1. Ingresa a **AWS Console → Aurora y RDS → Bases de datos → Crear base de datos**.
+2. Selecciona **Configuración completa** (*Standard create*), motor **MySQL** (no *Amazon Aurora*), plantilla **Entorno de Pruebas** (*Sandbox* / *Free tier*) y versión **MySQL 8.4** (para mantener soporte estándar sin cargos extra de soporte extendido).
+3. En **Configuración** y **Credenciales**, define el identificador de la instancia (por ejemplo, `franquicias-mysql`), el usuario maestro (`admin`), selecciona gestión de credenciales **Autoadministrado** (*Self managed*) y asigna una contraseña segura.
+4. En **Configuración de la instancia** y **Almacenamiento**, selecciona una clase ampliable **`db.t3.micro`** o **`db.t4g.micro`**, asigna **20 GiB** (`gp2`/`gp3`) y desmarca **Habilitar escalado automático de almacenamiento**.
+5. En **Conectividad**:
+   * Marca **No conectar a un recurso de computación EC2** y deja la **VPC** y el **Grupo de subredes** predeterminados (zona de disponibilidad: *Sin preferencias*).
+   * Habilita **Acceso público: Sí** (*Public access: Yes*).
+   * Crea un **Grupo de seguridad de VPC** nuevo sin usar el prefijo `sg-` al inicio (por ejemplo, `franquicias-mysql-sg`) y verifica que tenga una regla de entrada (`Inbound rule`) para **MySQL/Aurora (puerto 3306)** desde tu dirección IP.
+6. En **Autenticación de base de datos**, elige **Autenticación con contraseña** (*Password authentication*).
+7. Despliega **Configuración adicional**, indica el nombre inicial de la base de datos (`DBFranquicias`), deja el cifrado predeterminado (`aws/rds`) y la actualización automática de versiones secundarias activada, y pulsa **Crear base de datos**.
+8. Una vez el estado sea **Disponible** (*Available*), entra a la instancia y copia el **Endpoint** generado en la pestaña *Conectividad y seguridad* (*Connectivity & security*).
+
 
 ---
 
