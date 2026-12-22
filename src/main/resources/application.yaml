@@ -1,13 +1,13 @@
 server:
-  port: 8081
+  port: ${SERVER_PORT:8080}
 
 spring:
   application:
     name: api-franquicias
   datasource:
     url: ${SPRING_DATASOURCE_URL}
-    username: ${PRODUCTOS_DB_USER}
-    password: ${PRODUCTOS_DB_PASSWORD}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
   jpa:
     open-in-view: false
     hibernate:

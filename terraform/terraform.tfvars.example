@@ -1,0 +1,30 @@
+# ==============================================================================
+# PLANTILLA DE VARIABLES DE TERRAFORM (Amazon RDS - MySQL)
+# ==============================================================================
+# Instrucciones:
+# 1. Copia este archivo y renombralo a "terraform.tfvars" en esta misma carpeta:
+#    cp terraform.tfvars.example terraform.tfvars
+# 2. Reemplaza los valores de ejemplo con tus propios datos.
+# 3. Nunca subas el archivo "terraform.tfvars" real a Git.
+# ==============================================================================
+
+# Region de AWS donde se desplegara la base de datos
+aws_region = "us-east-1"
+
+# Prefijo para identificar los recursos en AWS (Grupo de seguridad e instancia RDS)
+project_name = "apifranquicias"
+
+# Nombre de la base de datos inicial que creara MySQL automaticamente
+db_name = "franquicias_db"
+
+# Usuario maestro de la base de datos (debe coincidir con DB_USERNAME en tu .env)
+db_user = "admin_app"
+
+# Contrasena maestra de la base de datos (debe coincidir con DB_PASSWORD en tu .env)
+# Reglas de AWS RDS MySQL: minimo 8 caracteres, sin '/', '@', '"' ni espacios.
+db_pass = "CAMBIAR_POR_CONTRASENA_SEGURA_2026"
+
+# Rango de IPs autorizadas para conectarse al puerto 3306.
+# ["0.0.0.0/0"] permite acceso desde cualquier IP (util para pruebas/desarrollo).
+# Para mayor seguridad, usa tu IP publica seguida de /32, ej: ["186.10.20.30/32"]
+allowed_cidrs = ["0.0.0.0/0"]

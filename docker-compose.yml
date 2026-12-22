@@ -1,0 +1,20 @@
+services:
+  api-franquicias:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: api-franquicias
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: ${SERVER_PORT}
+      SPRING_DATASOURCE_URL: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Bogota
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${SERVER_PORT}:8080"
+    networks:
+      - franquicias-net
+
+networks:
+  franquicias-net:
+    driver: bridge
