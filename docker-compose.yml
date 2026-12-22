@@ -5,9 +5,6 @@ services:
       dockerfile: Dockerfile
     container_name: api-franquicias
     restart: unless-stopped
-    depends_on:
-      mysql-franquicias:
-        condition: service_healthy
     environment:
       SERVER_PORT: ${SERVER_PORT}
       SPRING_DATASOURCE_URL: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Bogota
@@ -17,9 +14,6 @@ services:
       - "${SERVER_PORT}:8080"
     networks:
       - franquicias-net
-
-volumes:
-  mysql_franquicias_data:
 
 networks:
   franquicias-net:
