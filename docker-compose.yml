@@ -1,27 +1,4 @@
 services:
-  mysql-franquicias:
-    image: mysql:8.0
-    container_name: mysql-franquicias
-    restart: unless-stopped
-    environment:
-      MYSQL_DATABASE: ${DB_NAME}
-      MYSQL_USER: ${DB_USER}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      TZ: America/Bogota
-    ports:
-      - "3306:3306"
-    volumes:
-      - mysql_franquicias_data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 20s
-    networks:
-      - franquicias-net
-
   api-franquicias:
     build:
       context: .
